@@ -1,5 +1,6 @@
 import { ApiError, errorResponse } from "@/lib/api-error";
 import { STATE_NAMES } from "@/data/locations";
+import { getStorageBackend } from "@/lib/store";
 import {
   getProfile,
   getTravellaMode,
@@ -28,6 +29,8 @@ export async function GET() {
       configured: true,
       mode: wallet.mode,
       test: wallet.test,
+      // "postgres" = DATABASE_URL (Neon), "redis" = Upstash/Vercel KV, "file" = local JSON, "ephemeral" = serverless /tmp fallback.
+      storage: getStorageBackend(),
       // The store's live delivery wallet balance is private business data;
       // only the sandbox balance is exposed for testing/demo purposes.
       ...(wallet.mode === "test"
